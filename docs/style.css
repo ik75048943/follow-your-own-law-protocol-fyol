@@ -1,0 +1,151 @@
+/* Follow Your Own Law — FYOL · GitHub Pages site
+   Two-version build: compact mobile (slim header, content first) + full desktop. */
+
+:root{
+  --ink:#0d0f14;
+  --ink-2:#151923;
+  --ink-3:#1d2331;
+  --paper:#f3ead8;
+  --paper-dim:#c9bfa8;
+  --gold:#c9a227;
+  --gold-bright:#e8c85a;
+  --line:#333a4d;
+  --radius:10px;
+  --maxw:1120px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--ink);
+  color:var(--paper);
+  font:16px/1.65 Georgia,"Times New Roman",serif;
+}
+a{color:var(--gold-bright)}
+a:hover{color:#fff}
+h1,h2,h3,.brand-text,.btn,.kicker,.nav-toggle{font-family:"Avenir Next","Segoe UI",Helvetica,Arial,sans-serif}
+h2{
+  font-size:1.7rem;margin:0 0 .8rem;padding-bottom:.45rem;
+  border-bottom:2px solid var(--gold);letter-spacing:.01em;
+}
+h3{margin:.2rem 0 .5rem;font-size:1.08rem}
+
+/* ---------- Header (desktop: full bar) ---------- */
+.site-header{
+  position:sticky;top:0;z-index:10;
+  display:flex;align-items:center;gap:1.5rem;
+  padding:.9rem 1.5rem;
+  background:rgba(13,15,20,.96);
+  border-bottom:1px solid var(--line);
+}
+.brand{display:flex;align-items:center;gap:.6rem;text-decoration:none;color:var(--paper)}
+.brand-mark{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:2.3rem;height:2.3rem;border:2px solid var(--gold);border-radius:50%;
+  color:var(--gold-bright);font-size:1.25rem;font-weight:700;
+}
+.brand-text{font-weight:700;letter-spacing:.14em;font-size:1.05rem}
+.brand-sub{display:block;letter-spacing:.02em;font-weight:400;font-size:.72rem;color:var(--paper-dim)}
+.site-nav{margin-left:auto;display:flex;gap:1.4rem;flex-wrap:wrap}
+.site-nav a{
+  color:var(--paper);text-decoration:none;font-family:"Avenir Next","Segoe UI",Helvetica,Arial,sans-serif;
+  font-size:.92rem;letter-spacing:.04em;
+}
+.site-nav a:hover{color:var(--gold-bright)}
+.nav-toggle{display:none}
+
+/* ---------- Hero (desktop: two columns) ---------- */
+.hero{
+  max-width:var(--maxw);margin:0 auto;
+  display:grid;grid-template-columns:minmax(300px,460px) 1fr;gap:2.5rem;
+  align-items:center;padding:3rem 1.5rem 2.5rem;
+}
+.hero-video{
+  width:100%;height:auto;display:block;border-radius:var(--radius);
+  border:1px solid var(--line);box-shadow:0 18px 50px rgba(0,0,0,.55);
+  background:var(--ink-2);
+}
+.kicker{
+  margin:0 0 .6rem;color:var(--gold-bright);text-transform:uppercase;
+  letter-spacing:.28em;font-size:.78rem;font-weight:700;
+}
+.hero h1{font-size:3.2rem;line-height:1.05;margin:.2rem 0 1rem}
+.lede{font-size:1.13rem;color:var(--paper)}
+.hero-note{color:var(--paper-dim);font-style:italic;font-size:.95rem}
+.hero-actions{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:1.2rem}
+.btn{
+  display:inline-block;padding:.7rem 1.25rem;border-radius:6px;text-decoration:none;
+  font-weight:700;letter-spacing:.03em;font-size:.95rem;border:1px solid var(--gold);
+}
+.btn-gold{background:var(--gold);color:#141414}
+.btn-gold:hover{background:var(--gold-bright);color:#141414}
+.btn-ghost{color:var(--gold-bright);background:transparent}
+.btn-ghost:hover{color:#fff;border-color:#fff}
+
+/* ---------- Sections ---------- */
+.section{max-width:var(--maxw);margin:0 auto;padding:2.2rem 1.5rem}
+.pull{
+  margin:1.6rem 0;padding:1.1rem 1.4rem;border-left:4px solid var(--gold);
+  background:var(--ink-2);font-size:1.15rem;font-style:italic;
+}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem;margin-top:1.4rem}
+.card{
+  background:var(--ink-2);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.1rem 1.2rem;
+}
+.card h3 a{text-decoration:none}
+.card h3 a:hover{text-decoration:underline}
+.card p{margin:.3rem 0;color:var(--paper-dim)}
+.doc-links{margin-top:1.6rem;color:var(--paper-dim)}
+
+/* ---------- FAQ ---------- */
+.faq{
+  background:var(--ink-2);border:1px solid var(--line);border-radius:var(--radius);
+  margin:.7rem 0;padding:.4rem 1.2rem;
+}
+.faq summary{
+  cursor:pointer;padding:.75rem 0;font-weight:700;
+  font-family:"Avenir Next","Segoe UI",Helvetica,Arial,sans-serif;font-size:1.02rem;
+}
+.faq summary:hover{color:var(--gold-bright)}
+.faq p{margin:.2rem 0 1rem;color:var(--paper)}
+
+/* ---------- Public record ---------- */
+.record-list{padding-left:1.2rem}
+.record-list li{margin:.55rem 0;color:var(--paper-dim)}
+.record-list a{font-weight:700}
+
+/* ---------- Footer ---------- */
+.site-footer{
+  border-top:1px solid var(--line);margin-top:2rem;
+  padding:2rem 1.5rem 2.6rem;text-align:center;color:var(--paper-dim);
+}
+.stamp{font-size:1.05rem;color:var(--paper);letter-spacing:.05em}
+
+/* ---------- Mobile: slim header, content first, single column ---------- */
+@media (max-width:760px){
+  body{font-size:15.5px}
+  .site-header{padding:.45rem .8rem;gap:.7rem}
+  .brand-mark{width:1.8rem;height:1.8rem;font-size:1rem}
+  .brand-text{font-size:.92rem}
+  .brand-sub{display:none}
+  .nav-toggle{
+    display:inline-block;margin-left:auto;background:transparent;color:var(--gold-bright);
+    border:1px solid var(--gold);border-radius:6px;padding:.35rem .8rem;
+    font-size:.85rem;font-weight:700;cursor:pointer;
+  }
+  .site-nav{
+    display:none;position:absolute;top:100%;left:0;right:0;
+    flex-direction:column;gap:0;background:var(--ink-2);
+    border-bottom:1px solid var(--line);padding:.4rem 0;
+  }
+  .site-nav.open{display:flex}
+  .site-nav a{padding:.6rem 1rem}
+  .hero{grid-template-columns:1fr;gap:1.2rem;padding:1.2rem 1rem 1.6rem}
+  .hero h1{font-size:2.15rem}
+  .lede{font-size:1.02rem}
+  .section{padding:1.5rem 1rem}
+  h2{font-size:1.4rem}
+  .cards{grid-template-columns:1fr}
+  .hero-actions .btn{flex:1 1 auto;text-align:center}
+}
